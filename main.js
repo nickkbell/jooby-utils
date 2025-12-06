@@ -175,6 +175,7 @@ function getDeviceIdFromEui(modelCode, eui) {
     const expectedPrefix = `${ORGANIZATION_ID}${protocolId}`;
     if (!eui.startsWith(expectedPrefix)) {
         alert(`EUI doesn't start with expected prefix ${expectedPrefix} for device ${modelCode}`);
+        return null;
     }
     
     const hexYear = eui.slice(8, 10);
