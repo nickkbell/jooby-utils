@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Device ID to EUI Converter</title>
+    <meta name="description" content="Convert between DevCode and DevEUI formats for IoT devices. Fast, simple, and accurate conversion tool.">
+    <meta name="keywords" content="DevCode, DevEUI, EUI converter, device ID, IoT, converter">
+    <title>DevCode / DevEUI Converter - Device ID to EUI Conversion Tool</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +18,7 @@
         
         <div class="form-group">
             <label for="conversion-type">Conversion Type:</label>
-            <select id="conversion-type">
+            <select id="conversion-type" aria-label="Select conversion type">
                 <option value="deviceid-to-eui">DevCode to DevEUI</option>
                 <option value="eui-to-deviceid">DevEUI to DevCode</option>
             </select>
@@ -26,8 +28,9 @@
         <div id="deviceid-fields">
             <div class="form-group">
                 <label for="deviceid-input">DevCode (format: XXXX.XXXXXXXX.XXXX):</label>
-                <input type="text" id="deviceid-input" placeholder="Example: 2145.00023003.2021">
-                <div id="deviceid-error" class="error hidden">Invalid DevCode format</div>
+                <input type="text" id="deviceid-input" placeholder="Example: 2145.00023003.2021"
+                       autofocus aria-describedby="deviceid-error" aria-invalid="false">
+                <div id="deviceid-error" class="error hidden" role="alert" aria-live="polite">Invalid DevCode format</div>
             </div>
         </div>
         
@@ -35,21 +38,32 @@
         <div id="eui-fields" class="hidden">
             <div class="form-group">
                 <label for="model-code">Model Code:</label>
-                <input type="text" id="model-code" placeholder="Example: 2145">
-                <div id="model-code-error" class="error hidden">Model code is required</div>
+                <input type="text" id="model-code" placeholder="Example: 2145"
+                       aria-describedby="model-code-error" aria-invalid="false">
+                <div id="model-code-error" class="error hidden" role="alert" aria-live="polite">Model code is required</div>
             </div>
             <div class="form-group">
                 <label for="eui-input">EUI (16 hex characters):</label>
-                <input type="text" id="eui-input" placeholder="Example: 001a7988150059db">
-                <div id="eui-error" class="error hidden">EUI must be 16 hex characters</div>
+                <input type="text" id="eui-input" placeholder="Example: 001a7988150059db"
+                       aria-describedby="eui-error" aria-invalid="false">
+                <div id="eui-error" class="error hidden" role="alert" aria-live="polite">EUI must be 16 hex characters</div>
             </div>
         </div>
         
         <button id="convert-btn">Convert</button>
         
-        <div id="result" class="result hidden">
+        <div id="result" class="result hidden" role="region" aria-live="polite" aria-atomic="true">
             <h3>Result:</h3>
-            <p id="result-text"></p>
+            <div class="result-container">
+                <p id="result-text"></p>
+                <button id="copy-btn" class="copy-btn" aria-label="Copy result to clipboard" title="Copy to clipboard">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 5.5a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5H6a.5.5 0 0 1-.5-.5v-8a.5.5 0 0 1 .5-.5h7z" stroke="currentColor" fill="none"/>
+                        <path d="M10.5 2.5v-1a.5.5 0 0 0-.5-.5H3a.5.5 0 0 0-.5.5v8a.5.5 0 0 0 .5.5h1" stroke="currentColor" fill="none"/>
+                    </svg>
+                    Copy
+                </button>
+            </div>
         </div>
     </div>
 
